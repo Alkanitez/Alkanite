@@ -241,8 +241,9 @@ export function SectorPreviewSection() {
                         key={item.name}
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.08, duration: 0.35 }}
-                        className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0E0E12] px-4 py-3"
+                        whileHover={{ x: 4, borderColor: 'rgba(255,255,255,0.2)' }}
+                        transition={{ delay: idx * 0.08, duration: 0.3 }}
+                        className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0E0E12] px-4 py-3 transition-colors"
                       >
                         <span className="text-xs font-medium text-white sm:text-sm">
                           {item.name}

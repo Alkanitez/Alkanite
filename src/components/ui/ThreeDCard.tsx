@@ -89,6 +89,24 @@ export function ThreeDCard({
           className="pointer-events-none absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
 
+        {/* Futuristic precision corner brackets on hover */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-white/30 opacity-0 transition-all duration-300 group-hover:left-4 group-hover:top-4 group-hover:opacity-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-3 h-2.5 w-2.5 border-r border-t border-white/30 opacity-0 transition-all duration-300 group-hover:right-4 group-hover:top-4 group-hover:opacity-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3 left-3 h-2.5 w-2.5 border-b border-l border-white/30 opacity-0 transition-all duration-300 group-hover:bottom-4 group-hover:left-4 group-hover:opacity-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-white/30 opacity-0 transition-all duration-300 group-hover:bottom-4 group-hover:right-4 group-hover:opacity-100"
+        />
+
         {/* Depth-separated content layer */}
         <div
           className="relative z-10 h-full"

@@ -25,6 +25,7 @@ import { ThreeDCard } from './components/ui/ThreeDCard';
 import { SpotlightGrid } from './components/ui/SpotlightGrid';
 import { AlkaniteLogoMark, AlkaniteWordmark } from './components/ui/AlkaniteWordmark';
 import { AlkanitePreloader } from './components/ui/AlkanitePreloader';
+import { AmbientCursor } from './components/ui/AmbientCursor';
 
 const SectorPreviewSection = lazy(() =>
   import('./components/sections/SectorPreviewSection').then((m) => ({
@@ -132,7 +133,11 @@ export function App() {
   const [showPreloader, setShowPreloader] = useState(true);
 
   const heroRef = useRef<HTMLElement>(null);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const pageProgressScale = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+  });
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const threshold = typeof window !== 'undefined' ? window.innerHeight * 0.6 : 480;
     const next = latest > threshold;
@@ -166,9 +171,17 @@ export function App() {
         />
       )}
 
+      <AmbientCursor />
+
       {/* Floating Glassmorphic Navbar */}
       <header className="fixed inset-x-0 top-4 z-50 mx-auto max-w-6xl px-3 sm:top-5 sm:px-4">
-        <nav className="glass-panel grid grid-cols-[1fr_auto] items-center rounded-2xl px-4 py-3 md:grid-cols-[1fr_auto_1fr] md:px-7 md:py-4">
+        <nav className="glass-panel relative grid grid-cols-[1fr_auto] items-center overflow-hidden rounded-2xl px-4 py-3 md:grid-cols-[1fr_auto_1fr] md:px-7 md:py-4">
+          {/* Subtle scroll progress telemetry hairline */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: pageProgressScale, transformOrigin: 'left' }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-white/20 via-white/75 to-white/20"
+          />
           <a
             href="#hero"
             aria-label="ALKANITE Inicio"
@@ -630,7 +643,13 @@ export function App() {
                   }}
                   className="relative pl-12"
                 >
-                  <div className="absolute left-[11px] top-6 h-2.5 w-2.5 rounded-full border border-white/40 bg-[#060608] ring-4 ring-[#060608]" />
+                  <motion.div
+                    initial={{ backgroundColor: '#060608', borderColor: 'rgba(255,255,255,0.35)' }}
+                    whileInView={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(255,255,255,0.9)' }}
+                    viewport={{ once: false, amount: 0.8 }}
+                    transition={{ duration: 0.35 }}
+                    className="absolute left-[11px] top-6 h-2.5 w-2.5 rounded-full border ring-4 ring-[#060608]"
+                  />
                   <div className="rounded-[20px] border border-white/[0.08] bg-[#0E0E12] p-7 transition-colors hover:border-white/[0.16]">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-white/80">
