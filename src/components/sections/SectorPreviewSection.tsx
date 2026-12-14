@@ -117,7 +117,7 @@ export function SectorPreviewSection() {
   )}`;
 
   return (
-    <section id="rubros" className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+    <section id="rubros" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:scroll-mt-28 md:py-28">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}

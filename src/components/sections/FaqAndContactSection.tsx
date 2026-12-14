@@ -33,7 +33,7 @@ export function FaqAndContactSection() {
   return (
     <>
       {/* FAQ Section */}
-      <section id="faq" className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+      <section id="faq" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:scroll-mt-28 md:py-24">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-5">
             <span className="font-mono text-xs tracking-widest text-[#9496A1] uppercase">
@@ -93,7 +93,7 @@ export function FaqAndContactSection() {
       </section>
 
       {/* High-Conversion WhatsApp Quote Footer */}
-      <footer id="contacto" className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+      <footer id="contacto" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 pt-8 sm:px-6 md:scroll-mt-28">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

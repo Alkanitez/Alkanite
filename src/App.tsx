@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useRef, useState } from 'react';
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useMotionValue,
   useMotionValueEvent,
@@ -163,6 +164,7 @@ export function App() {
   });
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen bg-[#060608] text-[#F4F4F6] spatial-noise">
       {showPreloader && (
         <AlkanitePreloader
@@ -313,7 +315,7 @@ export function App() {
       </section>
 
       {/* Scroll-Reveal Centered Editorial Presentation */}
-      <section id="intro" className="relative z-10 mx-auto max-w-4xl px-4 pb-12 pt-24 text-center sm:px-6 md:pt-32">
+      <section id="intro" className="relative z-10 mx-auto max-w-4xl scroll-mt-24 px-4 pb-12 pt-24 text-center sm:px-6 md:scroll-mt-28 md:pt-32">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -355,7 +357,7 @@ export function App() {
       </section>
 
       {/* Capabilities / Interactive 3D Bento Grid */}
-      <section id="soluciones" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+      <section id="soluciones" className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-6 py-28 md:scroll-mt-28">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -596,7 +598,7 @@ export function App() {
       {/* Architecture / Process Scroll Timeline */}
       <section
         id="proceso"
-        className="defer-section relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24"
+        className="defer-section relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 md:scroll-mt-28 md:py-24"
       >
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
           <div className="md:col-span-5">
@@ -712,6 +714,7 @@ export function App() {
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }
 
