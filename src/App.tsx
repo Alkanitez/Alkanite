@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, lazy, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -24,9 +24,22 @@ import { HeroSplineScene } from './components/3d/HeroSplineScene';
 import { ThreeDCard } from './components/ui/ThreeDCard';
 import { SpotlightGrid } from './components/ui/SpotlightGrid';
 import { AlkaniteLogoMark, AlkaniteWordmark } from './components/ui/AlkaniteWordmark';
-import { SectorPreviewSection } from './components/sections/SectorPreviewSection';
-import { PricingSection } from './components/sections/PricingSection';
-import { FaqAndContactSection } from './components/sections/FaqAndContactSection';
+
+const SectorPreviewSection = lazy(() =>
+  import('./components/sections/SectorPreviewSection').then((m) => ({
+    default: m.SectorPreviewSection,
+  }))
+);
+const PricingSection = lazy(() =>
+  import('./components/sections/PricingSection').then((m) => ({
+    default: m.PricingSection,
+  }))
+);
+const FaqAndContactSection = lazy(() =>
+  import('./components/sections/FaqAndContactSection').then((m) => ({
+    default: m.FaqAndContactSection,
+  }))
+);
 
 function MagneticButton({
   children,
@@ -552,16 +565,20 @@ export function App() {
         </SpotlightGrid>
       </section>
 
-      {/* Interactive Sector Preview (Tabs) */}
-      <SectorPreviewSection />
-
-      {/* Transparent Pricing Plans */}
-      <PricingSection />
+      {/* Interactive Sector Preview (Tabs) & Pricing (lazy-loaded below the fold) */}
+      <Suspense fallback={null}>
+        <div className="defer-section">
+          <SectorPreviewSection />
+        </div>
+        <div className="defer-section">
+          <PricingSection />
+        </div>
+      </Suspense>
 
       {/* Architecture / Process Scroll Timeline */}
       <section
         id="proceso"
-        className="relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24"
+        className="defer-section relative z-10 mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24"
       >
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-16">
           <div className="md:col-span-5">
@@ -627,8 +644,12 @@ export function App() {
         </div>
       </section>
 
-      {/* FAQ + Direct WhatsApp Quote Form + Footer */}
-      <FaqAndContactSection />
+      {/* FAQ + Direct WhatsApp Quote Form + Footer (lazy-loaded) */}
+      <Suspense fallback={null}>
+        <div className="defer-section">
+          <FaqAndContactSection />
+        </div>
+      </Suspense>
 
       {/* Floating High-Contrast WhatsApp Button (appears after Robot Hero) */}
       <AnimatePresence>
