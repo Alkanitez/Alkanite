@@ -1,13 +1,13 @@
-# ALKANITE — Landing Page 3D & Sistema de Diseño
+# ALKANITE — Landing Page 3D & Soluciones Web a Medida
 
-Landing page cinematográfica para **ALKANITE** (ingeniería de software, inteligencia artificial aplicada y experiencias 3D interactivas), construida con un sistema de diseño dark-mode de precisión industrial, micro-interacciones físicas y soporte nativo para escenas 3D de Spline.
+Landing page cinematográfica para **ALKANITE**, enfocada en el desarrollo de páginas web a medida, rápidas y escalables para empresas, tiendas, restaurantes, peluquerías, clínicas, veterinarias, galerías de ropa y emprendimientos.
 
 ## Tecnologías Utilizadas
 - **React 19** + **TypeScript**
-- **Vite 6**
+- **Vite 6** (code-splitting, `manualChunks` para caché óptima)
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **Framer Motion** (tilt 3D en perspectiva, botones magnéticos, timeline vinculado al scroll)
-- **Spline** (`@splinetool/react-spline` + `@splinetool/runtime`)
+- **Framer Motion** (preloader líquido, tilt 3D, cursor ambiental, tabs animadas y barra de progreso)
+- **Spline** (`my.spline.design` / `@splinetool/react-spline`)
 - **Lucide React**
 
 ## Instalación y Ejecución
@@ -17,17 +17,12 @@ Landing page cinematográfica para **ALKANITE** (ingeniería de software, inteli
    npm install
    ```
 
-2. Conecta tu escena 3D exportada desde Spline abriendo `src/components/3d/HeroSplineScene.tsx` y pegando tu enlace `.splinecode` en la constante `SPLINE_SCENE_URL`:
-   ```ts
-   export const SPLINE_SCENE_URL = 'https://prod.spline.design/TU_ESCENA/scene.splinecode';
-   ```
-
-3. Inicia el servidor de desarrollo:
+2. Inicia el servidor de desarrollo:
    ```bash
    npm run dev
    ```
 
-4. Genera el build de producción:
+3. Genera el build de producción:
    ```bash
    npm run build
    ```
@@ -37,18 +32,27 @@ Landing page cinematográfica para **ALKANITE** (ingeniería de software, inteli
 alkanite-landing/
 ├── .agent/
 │   └── rules/
-│       └── design.md              # Sistema de diseño obligatorio de ALKANITE
+│       └── design.md                       # Sistema de diseño de ALKANITE
+├── public/
+│   └── alkanite-logo.png                   # Isotipo oficial y favicon
 ├── src/
 │   ├── components/
 │   │   ├── 3d/
-│   │   │   └── HeroSplineScene.tsx # Wrapper con Suspense, fallback y fundido inferior
+│   │   │   └── HeroSplineScene.tsx         # Escena 3D del robot + fallback espacial
+│   │   ├── sections/
+│   │   │   ├── SectorPreviewSection.tsx    # Vista previa interactiva por rubro
+│   │   │   ├── PricingSection.tsx          # Planes claros con consulta a WhatsApp
+│   │   │   └── FaqAndContactSection.tsx    # FAQ acordeón + CTA directo a WhatsApp
 │   │   └── ui/
-│   │       ├── SpotlightGrid.tsx   # Bento grid con iluminación radial reactiva al cursor
-│   │       └── ThreeDCard.tsx      # Tarjeta con tilt 3D, brillo especular y translateZ
-│   ├── App.tsx                     # Landing page completa de ALKANITE
-│   ├── index.css                   # Tokens tipográficos y utilidades glassmórficas
-│   └── main.tsx                    # Punto de entrada React
-├── index.html
+│   │       ├── AlkanitePreloader.tsx       # Pantalla de carga con llenado líquido
+│   │       ├── AlkaniteWordmark.tsx        # Isotipo y wordmark SVG oficiales
+│   │       ├── AmbientCursor.tsx           # Aura radial reactiva al puntero
+│   │       ├── SpotlightGrid.tsx           # Bento grid con iluminación radial
+│   │       └── ThreeDCard.tsx              # Tarjeta 3D con brillo especular y escuadras
+│   ├── App.tsx                             # Orquestación principal y navbar scroll-morphing
+│   ├── index.css                           # Tokens tipográficos, glass y content-visibility
+│   └── main.tsx                            # Punto de entrada React
+├── index.html                              # SEO, OpenGraph y preconnect a Spline
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
