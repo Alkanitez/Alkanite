@@ -128,23 +128,24 @@ export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
             </Suspense>
           </SplineErrorBoundary>
         ) : (
-          <div className="relative h-full w-full overflow-hidden bg-[#000000]">
-            <iframe
-              src={trimmedUrl}
-              title="ALKANITE 3D Robot Scene"
-              width="100%"
-              height="100%"
-              loading="eager"
-              onLoad={handleSceneReady}
-              allow="autoplay; fullscreen; xr-spatial-tracking"
-              style={{ width: '100%', height: 'calc(100% + 68px)', border: 0, display: 'block' }}
-              className="pointer-events-none relative z-10 md:pointer-events-auto"
-            />
-            {/* Mask Spline watermark badge in bottom-right corner on mobile & desktop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 z-20 h-16 w-52 bg-gradient-to-t from-[#060608] via-[#000000] to-transparent"
-            />
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#000000]">
+            <div className="relative h-[62dvh] w-full md:h-[calc(100%+68px)]">
+              <iframe
+                src={trimmedUrl}
+                title="ALKANITE 3D Robot Scene"
+                width="100%"
+                height="100%"
+                loading="eager"
+                onLoad={handleSceneReady}
+                allow="autoplay; fullscreen; xr-spatial-tracking"
+                className="pointer-events-none block h-full w-full border-0 md:pointer-events-auto"
+              />
+              {/* Mask Spline watermark badge in bottom-right corner on mobile & desktop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 right-0 z-20 h-16 w-52 bg-gradient-to-t from-[#060608] via-[#000000] to-transparent"
+              />
+            </div>
           </div>
         )
       ) : (

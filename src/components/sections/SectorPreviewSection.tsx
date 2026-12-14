@@ -171,7 +171,7 @@ export function SectorPreviewSection() {
           className="grid grid-cols-1 gap-6 md:grid-cols-12"
         >
           {/* Left: Business value & features */}
-          <div className="md:col-span-7">
+          <div className="md:col-span-6">
             <ThreeDCard className="p-7 sm:p-9 md:p-10">
               <div className="flex h-full flex-col justify-between gap-8">
                 <div>
@@ -215,7 +215,7 @@ export function SectorPreviewSection() {
           </div>
 
           {/* Right: Interactive mini-mockup card */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-6">
             <ThreeDCard className="p-7 sm:p-8" maxTilt={6}>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#060608]/95 p-5 sm:p-6">
                 <div>
@@ -239,12 +239,12 @@ export function SectorPreviewSection() {
                         animate={{ opacity: 1, x: 0 }}
                         whileHover={{ x: 4, borderColor: 'rgba(255,255,255,0.2)' }}
                         transition={{ delay: idx * 0.08, duration: 0.3 }}
-                        className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0E0E12] px-4 py-3 transition-colors"
+                        className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.07] bg-[#0E0E12] px-4 py-3 transition-colors"
                       >
-                        <span className="text-xs font-medium text-white sm:text-sm">
+                        <span className="min-w-0 text-xs font-medium text-white sm:text-sm">
                           {item.name}
                         </span>
-                        <span className="font-mono text-[10px] text-[#9496A1] sm:text-[11px]">
+                        <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[#9496A1] sm:text-[11px]">
                           {item.meta}
                         </span>
                       </motion.div>

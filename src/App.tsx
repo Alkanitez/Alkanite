@@ -288,7 +288,7 @@ export function App() {
       <section
         id="hero"
         ref={heroRef}
-        className="relative h-[88svh] min-h-[540px] w-full overflow-hidden md:h-screen"
+        className="relative h-[100dvh] min-h-[580px] w-full overflow-hidden bg-[#000000]"
       >
         <div className="absolute inset-0 z-0">
           <HeroSplineScene onReady={() => setIsSceneReady(true)} />
