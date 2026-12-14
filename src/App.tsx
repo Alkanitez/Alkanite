@@ -24,6 +24,7 @@ import { HeroSplineScene } from './components/3d/HeroSplineScene';
 import { ThreeDCard } from './components/ui/ThreeDCard';
 import { SpotlightGrid } from './components/ui/SpotlightGrid';
 import { AlkaniteLogoMark, AlkaniteWordmark } from './components/ui/AlkaniteWordmark';
+import { AlkanitePreloader } from './components/ui/AlkanitePreloader';
 
 const SectorPreviewSection = lazy(() =>
   import('./components/sections/SectorPreviewSection').then((m) => ({
@@ -127,6 +128,8 @@ const PROCESS_STEPS = [
 export function App() {
   const [isPastHero, setIsPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSceneReady, setIsSceneReady] = useState(false);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
@@ -156,6 +159,13 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#060608] text-[#F4F4F6] spatial-noise">
+      {showPreloader && (
+        <AlkanitePreloader
+          isReady={isSceneReady}
+          onComplete={() => setShowPreloader(false)}
+        />
+      )}
+
       {/* Floating Glassmorphic Navbar */}
       <header className="fixed inset-x-0 top-4 z-50 mx-auto max-w-6xl px-3 sm:top-5 sm:px-4">
         <nav className="glass-panel grid grid-cols-[1fr_auto] items-center rounded-2xl px-4 py-3 md:grid-cols-[1fr_auto_1fr] md:px-7 md:py-4">
@@ -266,7 +276,7 @@ export function App() {
         className="relative h-[88svh] min-h-[540px] w-full overflow-hidden md:h-screen"
       >
         <div className="absolute inset-0 z-0">
-          <HeroSplineScene />
+          <HeroSplineScene onReady={() => setIsSceneReady(true)} />
         </div>
 
         {/* Minimalist Scroll Cue */}

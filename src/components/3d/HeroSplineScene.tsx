@@ -93,11 +93,16 @@ function SplineLoader() {
   );
 }
 
-export function HeroSplineScene() {
+export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
   const [isLoaded, setIsLoaded] = useState(false);
   const trimmedUrl = SPLINE_SCENE_URL.trim();
   const hasUrl = trimmedUrl.length > 0;
   const isSplineCode = trimmedUrl.endsWith('.splinecode');
+
+  function handleSceneReady() {
+    setIsLoaded(true);
+    onReady?.();
+  }
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#000000]">
@@ -113,7 +118,7 @@ export function HeroSplineScene() {
               >
                 <Spline
                   scene={trimmedUrl}
-                  onLoad={() => setIsLoaded(true)}
+                  onLoad={handleSceneReady}
                   className="h-full w-full"
                 />
               </motion.div>
@@ -132,7 +137,7 @@ export function HeroSplineScene() {
               width="100%"
               height="100%"
               loading="eager"
-              onLoad={() => setIsLoaded(true)}
+              onLoad={handleSceneReady}
               allow="autoplay; fullscreen; xr-spatial-tracking"
               style={{ width: '100%', height: 'calc(100% + 68px)', border: 0, display: 'block' }}
               className="pointer-events-none relative z-10 md:pointer-events-auto"
