@@ -120,14 +120,9 @@ export function HeroSplineScene() {
             </Suspense>
           </SplineErrorBoundary>
         ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: isLoaded ? 1 : 0.15 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="relative h-full w-full overflow-hidden"
-          >
+          <div className="relative h-full w-full overflow-hidden">
             {!isLoaded && (
-              <div className="absolute inset-0 z-10">
+              <div className="pointer-events-none absolute inset-0 z-0">
                 <SplineLoader />
               </div>
             )}
@@ -136,17 +131,18 @@ export function HeroSplineScene() {
               title="ALKANITE 3D Robot Scene"
               width="100%"
               height="100%"
+              loading="eager"
               onLoad={() => setIsLoaded(true)}
               allow="autoplay; fullscreen; xr-spatial-tracking"
               style={{ width: '100%', height: 'calc(100% + 68px)', border: 0, display: 'block' }}
-              className="pointer-events-none md:pointer-events-auto"
+              className="pointer-events-none relative z-10 md:pointer-events-auto"
             />
             {/* Mask Spline watermark badge in bottom-right corner on mobile & desktop */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute bottom-0 right-0 z-20 h-16 w-52 bg-gradient-to-t from-[#060608] via-[#000000] to-transparent"
             />
-          </motion.div>
+          </div>
         )
       ) : (
         <SpatialFallback isConfigured={false} />
