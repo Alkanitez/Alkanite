@@ -48,36 +48,31 @@ export function AlkanitePreloader({
     return () => cancelAnimationFrame(frameId);
   }, [isReady]);
 
-  // Once 100% filled, pause briefly at full brightness, then fade out
+  // Once 100% filled, pause briefly at full brightness, then fade out cleanly
   useEffect(() => {
     if (progress < 100) return;
 
     const t1 = window.setTimeout(() => {
       setVisible(false);
       document.body.style.overflow = '';
-    }, 280);
-
-    const t2 = window.setTimeout(() => {
-      onComplete();
-    }, 820);
+    }, 380);
 
     return () => {
       window.clearTimeout(t1);
-      window.clearTimeout(t2);
     };
-  }, [progress, onComplete]);
+  }, [progress]);
 
   // Convert 0..100 progress to SVG Y coordinate (104 bottom -> -8 top for complete coverage)
   const waterY = 104 - (progress / 100) * 112;
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
       {visible && (
         <motion.div
           key="alkanite-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.03 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060608]"
         >
           {/* Subtle ambient radial glow behind logo */}

@@ -101,7 +101,10 @@ export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
 
   function handleSceneReady() {
     setIsLoaded(true);
-    onReady?.();
+    // Give Spline WebGL a short settle window to paint its first frame behind the preloader
+    window.setTimeout(() => {
+      onReady?.();
+    }, 650);
   }
 
   return (
@@ -125,12 +128,7 @@ export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
             </Suspense>
           </SplineErrorBoundary>
         ) : (
-          <div className="relative h-full w-full overflow-hidden">
-            {!isLoaded && (
-              <div className="pointer-events-none absolute inset-0 z-0">
-                <SplineLoader />
-              </div>
-            )}
+          <div className="relative h-full w-full overflow-hidden bg-[#000000]">
             <iframe
               src={trimmedUrl}
               title="ALKANITE 3D Robot Scene"
