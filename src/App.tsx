@@ -312,51 +312,46 @@ export function App() {
         </motion.a>
       </section>
 
-      {/* Scroll-Reveal Editorial Presentation */}
-      <section id="intro" className="relative z-10 mx-auto max-w-6xl px-6 pb-12 pt-28 md:pt-36">
-        <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-7"
-          >
-            <h1 className="font-display text-4xl font-bold leading-[0.96] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl">
-              Tu negocio merece
-              <br />
-              una web que venda
-              <br />
-              <span className="text-white/55">por ti 24/7.</span>
-            </h1>
-          </motion.div>
+      {/* Scroll-Reveal Centered Editorial Presentation */}
+      <section id="intro" className="relative z-10 mx-auto max-w-4xl px-4 pb-12 pt-24 text-center sm:px-6 md:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl">
+            Tu negocio merece una web
+            <br className="hidden sm:block" /> que venda{' '}
+            <span className="text-white/55">por ti 24/7.</span>
+          </h1>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-5"
-          >
-            <p className="text-base leading-relaxed text-[#9496A1] md:text-lg">
-              En <strong className="font-semibold text-white">ALKANITE</strong>{' '}
-              desarrollamos páginas web a medida para tiendas, restaurantes,
-              peluquerías, clínicas, veterinarias, galerías de ropa y
-              emprendimientos: diseño atractivo, funcional, escalable y a un
-              precio económico.
-            </p>
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto mt-6 max-w-2xl"
+        >
+          <p className="text-base leading-relaxed text-[#9496A1] md:text-lg">
+            En <strong className="font-semibold text-white">ALKANITE</strong>{' '}
+            desarrollamos páginas web a medida para tiendas, restaurantes,
+            peluquerías, clínicas, veterinarias, galerías de ropa y
+            emprendimientos: diseño atractivo, funcional, escalable y a un
+            precio económico.
+          </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <MagneticButton href="#contacto" variant="primary">
-                Cotizar mi web
-                <ArrowUpRight className="h-4 w-4" />
-              </MagneticButton>
-              <MagneticButton href="#soluciones" variant="secondary">
-                Ver qué incluye
-              </MagneticButton>
-            </div>
-          </motion.div>
-        </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <MagneticButton href="#contacto" variant="primary">
+              Cotizar mi web
+              <ArrowUpRight className="h-4 w-4" />
+            </MagneticButton>
+            <MagneticButton href="#rubros" variant="secondary">
+              Ver ejemplos
+            </MagneticButton>
+          </div>
+        </motion.div>
       </section>
 
       {/* Capabilities / Interactive 3D Bento Grid */}
@@ -545,30 +540,30 @@ export function App() {
                 </div>
 
                 {/* Tactile animated performance panel */}
-                <div className="w-full rounded-2xl border border-white/[0.08] bg-[#060608]/90 p-5 md:w-64">
-                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-3">
-                    <span className="flex items-center gap-2 font-mono text-[11px] text-[#9496A1]">
-                      <Terminal className="h-3.5 w-3.5" />
+                <div className="w-full shrink-0 rounded-2xl border border-white/[0.08] bg-[#060608]/90 p-5 md:w-72">
+                  <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
+                    <span className="flex items-center gap-2 whitespace-nowrap font-mono text-[11px] text-[#9496A1]">
+                      <Terminal className="h-3.5 w-3.5 shrink-0" />
                       TU WEB EN VIVO
                     </span>
                     <motion.span
                       animate={{ scale: [1, 1.35, 1], opacity: [0.7, 1, 0.7] }}
                       transition={{ duration: 2, repeat: Infinity }}
-                      className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                      className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
                     />
                   </div>
                   <div className="mt-4 space-y-3 font-mono text-xs">
-                    <div className="flex justify-between">
+                    <div className="flex items-center justify-between gap-4">
                       <span className="text-[#9496A1]">VELOCIDAD</span>
-                      <span className="text-white">99 / 100</span>
+                      <span className="whitespace-nowrap text-white">99 / 100</span>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex items-center justify-between gap-4">
                       <span className="text-[#9496A1]">MÓVIL</span>
-                      <span className="text-white">100% ADAPTADA</span>
+                      <span className="whitespace-nowrap text-white">100%</span>
                     </div>
-                    <div className="flex justify-between">
+                    <div className="flex items-center justify-between gap-4">
                       <span className="text-[#9496A1]">ESTADO</span>
-                      <span className="text-emerald-400">ESCALABLE</span>
+                      <span className="whitespace-nowrap text-emerald-400">ESCALABLE</span>
                     </div>
                     {/* Live throughput bar */}
                     <div className="pt-1">

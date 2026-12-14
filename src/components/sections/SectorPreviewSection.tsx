@@ -123,21 +123,17 @@ export function SectorPreviewSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end"
+        className="mb-12 flex flex-col items-center text-center"
       >
-        <div>
-          <span className="font-mono text-xs tracking-widest text-[#9496A1] uppercase">
-            02 // Ejemplos por Rubro
-          </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-white md:text-5xl">
-            Así se adapta tu web
-            <br />
-            a lo que vendes.
-          </h2>
-        </div>
+        <span className="font-mono text-xs tracking-widest text-[#9496A1] uppercase">
+          02 // Ejemplos por Rubro
+        </span>
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-white md:text-5xl">
+          Así se adapta tu web a lo que vendes.
+        </h2>
 
-        {/* Interactive animated tabs */}
-        <div className="flex flex-wrap gap-2 rounded-2xl border border-white/[0.08] bg-[#0E0E12]/90 p-1.5">
+        {/* Centered single-row futuristic selector dock */}
+        <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-white/[0.08] bg-[#0E0E12]/90 p-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-md">
           {SECTORS.map((sector) => {
             const Icon = sector.icon;
             const isActive = sector.id === activeId;
@@ -146,7 +142,7 @@ export function SectorPreviewSection() {
                 key={sector.id}
                 type="button"
                 onClick={() => setActiveId(sector.id)}
-                className={`relative flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
+                className={`relative flex items-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-xs font-medium transition-colors sm:text-sm ${
                   isActive ? 'text-[#060608]' : 'text-[#9496A1] hover:text-white'
                 }`}
               >
@@ -154,7 +150,7 @@ export function SectorPreviewSection() {
                   <motion.span
                     layoutId="sector-tab-pill"
                     transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-xl bg-[#F4F4F6]"
+                    className="absolute inset-0 rounded-xl bg-[#F4F4F6] shadow-[0_0_20px_rgba(255,255,255,0.2)]"
                   />
                 )}
                 <Icon className="relative z-10 h-3.5 w-3.5" />
