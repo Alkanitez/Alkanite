@@ -129,7 +129,7 @@ export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
           </SplineErrorBoundary>
         ) : (
           <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#000000]">
-            <div className="relative h-[62dvh] w-full md:h-[calc(100%+68px)]">
+            <div className="relative h-[46dvh] w-full sm:h-[62dvh] md:h-[calc(100%+68px)]">
               <iframe
                 src={trimmedUrl}
                 title="ALKANITE 3D Robot Scene"
@@ -140,10 +140,10 @@ export function HeroSplineScene({ onReady }: { onReady?: () => void }) {
                 allow="autoplay; fullscreen; xr-spatial-tracking"
                 className="pointer-events-none block h-full w-full border-0 md:pointer-events-auto"
               />
-              {/* Mask Spline watermark badge in bottom-right corner on mobile & desktop */}
+              {/* Solid #000000 mask over Spline watermark badge in bottom-right corner */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 z-20 h-16 w-52 bg-gradient-to-t from-[#060608] via-[#000000] to-transparent"
+                className="pointer-events-none absolute bottom-0 right-0 z-20 h-16 w-52 bg-[#000000]"
               />
             </div>
           </div>
